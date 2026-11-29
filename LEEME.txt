@@ -1,0 +1,122 @@
+LÚMEN 1.0 — Windows x64 (portable)
+=================================
+Extrae el ZIP y abre Lumen.exe. No se necesita Go, Python, Edge ni Electron.
+El ejecutable no está firmado digitalmente; no desactives Defender.
+
+ACTUALIZACIÓN DESDE 0.9
+1. Cierra Lúmen; si queda un Soloist de la versión anterior sonando,
+   termina ese proceso en Administrador de tareas una sola vez.
+2. Conserva una copia del Lumen.exe anterior y de %APPDATA%\Lumen si
+   quieres poder volver. Esa copia es PRIVADA, no se comparte.
+3. Reemplaza Lumen.exe por el nuevo en tu carpeta actual. Conserva los
+   archivos del Soloist oficial. Reemplaza main.go y LEEME.txt si deseas
+   conservar el código y las instrucciones actualizadas.
+4. Abre Lúmen. La sesión y los temas se conservan por usuario de Windows.
+
+PRIMER INICIO (PARA UNA PERSONA NUEVA)
+Local: elige Local, añade archivos o pega la ruta de una carpeta y pulsa
+Carpeta. Para crear una playlist local escribe un nombre en el campo
+superior y pulsa + Playlist en la barra izquierda; añade archivos desde
+esa lista o asigna una canción existente mediante + y el nombre exacto.
+Una canción puede pertenecer a una playlist local en esta versión.
+
+Spotify Premium:
+1. Descarga el ZIP Windows x86_64 oficial de Spotify Soloist:
+   https://developer.spotify.com/documentation/soloist/reference/downloads-and-updates
+   Extrae soloist.exe y sus archivos de distribución junto a Lumen.exe.
+   Soloist no se redistribuye en este ZIP; cada usuario lo descarga.
+2. Genera tu propia clave Soloist:
+   https://developer.spotify.com/dashboard/soloist
+3. Selecciona Spotify, Configuración > Cuenta > Clave Soloist. Pega la
+   clave en el campo superior, pulsa Guardar clave e iniciar.
+4. Abre Spotify en el teléfono o PC en la misma red, selecciona Lumen
+   Soloist como dispositivo Spotify Connect e inicia una canción.
+5. En https://developer.spotify.com/dashboard crea tu propia aplicación
+   Web API. Registra exactamente este Redirect URI:
+   http://127.0.0.1:43891/callback
+   Copia el Client ID, pégalo en Configuración > Cuenta y pulsa Conectar.
+   Autoriza en el sitio oficial. No se necesita Client Secret.
+6. Pulsa Actualizar equipos, selecciona Lumen Soloist y abre tus playlists
+   en la barra de Spotify. Puedes cerrar la aplicación oficial de Spotify.
+En Lúmen pulsa ? en la cabecera, o Configuración > Info > Instrucciones,
+para consultar una versión resumida de esta guía.
+
+QUÉ COMPARTIR
+Comparte este ZIP limpio (o solo Lumen.exe, LEEME.txt, CHANGELOG.md y
+GO_LICENSE.txt). main.go es el código fuente, opcional para ejecutar.
+Conserva THIRD_PARTY_LICENSES.txt y otros archivos del paquete Soloist
+oficial en tu propia instalación; tu amigo debe descargarlo oficialmente.
+No empaquetes tu carpeta personal %APPDATA%\Lumen: contiene config.json
+(Client ID, preferencias, rutas de música, playlists locales), archivos
+spotify-refresh.dpapi y soloist-key.dpapi cifrados para tu usuario de
+Windows, la carpeta soloist con sesión/caché, archivos eq-* temporales y
+crash.log (puede incluir datos técnicos/rutas). No compartas claves ni tokens.
+El ejecutable y el código fuente de este ZIP no contienen credenciales
+personales. Otra cuenta de Windows necesita su propia configuración.
+
+NOVEDADES 1.0
+- En Spotify, pulsa + junto a una canción de la búsqueda o de una playlist
+  para añadirla a la cola del dispositivo activo sin cambiar la canción.
+- Cola de reproducción en la barra izquierda: muestra la canción actual y
+  las siguientes que devuelve Spotify. Actualización automática mientras
+  se consulta y botón Actualizar cola. No edita playlists de Spotify.
+- Reproducción desde playlist: se envía el URI exacto de la canción dentro
+  del contexto de la lista, en vez de su índice numérico. Si hay duplicados
+  idénticos, Spotify determina la aparición inicial.
+- Icono del ejecutable incrustado en seis resoluciones. Lumen.ico queda
+  disponible como alternativa si Windows conserva un icono antiguo en caché.
+- Para recompilar con Go (Windows amd64), usa el paquete completo, incluyendo
+  lumen_windows_amd64.syso. Este archivo no es necesario para ejecutar.
+- La cola usa los permisos Web API que ya se solicitaban en la 0.9. Spotify
+  Premium y un dispositivo activo son necesarios. La API no permite borrar
+  o reordenar la cola directamente; esta versión no implementa esas acciones.
+- Se conserva el motor local, ajustes, temas y datos de usuario.
+
+NOVEDADES 0.9
+- Soloist se inicia suspendido, se asigna a un Job Object de Windows con
+  KILL_ON_JOB_CLOSE y después se reanuda. Si Lúmen termina, Windows cierra
+  los procesos de ese Job. Si no se puede asignar, no se reproduce; el
+  motor no arranca sin protección. No afecta motores ajenos previamente
+  abiertos. Al minimizar no se cierra. Se agrega crash.log para fallos
+  fatales de Go y se refuerza la vida de punteros en llamadas nativas.
+- Barra inferior centrada, iconos vectoriales y progreso con indicador.
+- Volumen vertical emergente al pasar el cursor por el altavoz. Arrastra
+  la barra, valores 0-100%; clic en altavoz para silenciar/restaurar.
+  Sin control de volumen por rueda del mouse. Volúmenes independientes
+  local y Spotify, comandos Spotify serializados y limitados en frecuencia.
+  La curva final depende del motor/dispositivo; no se fuerza otra curva.
+- Ecualizador local: arrastra las bandas, se guardan y se aplican sin pulsar
+  Aplicar. Se espera una pausa breve (~350 ms) para evitar procesar cada
+  movimiento, se procesa un WAV temporal y se intenta conservar la posición.
+  Puede tardar según el archivo y provocar una breve interrupción al cambiar.
+  NO es un ecualizador DSP en tiempo real. Spotify y URL siguen sin EQ.
+  Predeterminado / Restablecer 0 dB evita cualquier procesamiento.
+- Temas Obsidian, Deep Ocean y Eclipse, además de los 11 anteriores.
+- Regresa + Playlist únicamente para archivos locales.
+- Las configuraciones de espectro independientes de 0.8 se conservan.
+
+PRIVACIDAD Y SOLUCIÓN DE PROBLEMAS
+No se escribe la salida de Soloist en un registro. Su clave se guarda con
+DPAPI, pero Spotify exige pasarla como argumento de inicio al proceso;
+no compartas capturas de líneas de comando. La caché de Soloist es de
+hasta 256 MB de disco, no RAM. La opción Cerrar sesión elimina el token
+Web API, no todos los datos de vinculación del motor. Para eliminar todos
+los datos locales de Lúmen, cierra el programa y borra %APPDATA%\Lumen
+(esto también borra preferencias y biblioteca). Revoca el acceso a la app
+y la clave en Spotify si es necesario.
+Si Soloist caduca, descarga una versión oficial actualizada. Si el equipo
+no aparece, verifica misma red, permisos de descubrimiento y clave; no
+desactives el firewall. Si hay un fallo de Lúmen, consulta crash.log antes
+de compartirlo y elimina cualquier dato privado. No todos los cierres
+externos producen un registro.
+Los formatos locales dependen de Windows Media Player y Media Foundation.
+El espectro analiza la salida real de Windows y puede captar otros sonidos.
+
+PRUEBAS Y LIMITACIONES
+Compilación cruzada Go Windows amd64 completada. No se ejecutó este
+programa en Windows, no se verificó Spotify con una cuenta real ni se
+midió su RAM. El cierre forzado, la nueva barra, los cambios de audio y
+la causa original del cierre inesperado requieren pruebas en Windows.
+
+Código fuente: main.go. Compilar con Go 1.23+:
+go build -trimpath -ldflags="-H windowsgui -s -w" -o Lumen.exe main.go
