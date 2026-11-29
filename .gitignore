@@ -1,0 +1,21 @@
+# Compiled binaries
+*.exe
+*.zip
+
+# Spotify Soloist
+soloist.exe
+soloist/
+
+# Private user data
+config.json
+*.dpapi
+.env
+*.log
+
+# Build files
+build/
+dist/
+
+# Windows files
+Thumbs.db
+desktop.ini
